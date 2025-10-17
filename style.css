@@ -1,3 +1,4 @@
+/* Reset */
 body {
   margin: 0;
   font-family: 'Poppins', Arial, sans-serif;
@@ -5,6 +6,8 @@ body {
   color: #24292f;
   display: flex;
 }
+
+/* Sidebar Base */
 .sidebar {
   width: 242px;
   background: #fff;
@@ -12,17 +15,19 @@ body {
   box-shadow: 2px 0 10px #ececec;
   display: flex;
   flex-direction: column;
-  padding: 0;
   position: fixed;
   left: 0;
   top: 0;
+  transition: transform 0.3s ease;
+  z-index: 2000;
 }
+
+/* Logo Section */
 .logo-section {
   display: flex;
   align-items: center;
   padding: 24px 16px 16px 18px;
   border-bottom: 1px solid #f2f2f2;
-  font-family: 'Inter', Arial, sans-serif;
 }
 .logo {
   height: 32px;
@@ -30,36 +35,32 @@ body {
   border-radius: 50%;
 }
 .logo-text {
-  font-family: 'Poppins', Arial, sans-serif;
   font-weight: 700;
   font-size: 19px;
   margin-left: 9px;
-  letter-spacing: -0.6px;
 }
+
+/* Navigation */
 .nav-list {
   list-style: none;
   padding: 0;
   margin: 20px 0 0 0;
 }
 .nav-list li {
-  position: relative;
   padding: 10px 17px 10px 19px;
   display: flex;
   align-items: center;
-  font-size: 16.1px;
-  font-family: 'Poppins', Arial, sans-serif;
-  font-weight: 350;
+  font-size: 16px;
   cursor: pointer;
   color: #344054;
-  transition: background 0.14s;
   border-left: 3.2px solid transparent;
+  transition: 0.2s;
 }
 .nav-list li .plus {
   margin-left: auto;
   font-size: 16px;
   color: #bcbcbc;
   font-weight: bold;
-  display: inline-block;
 }
 .nav-list li.active,
 .nav-list li:hover {
@@ -75,8 +76,9 @@ body {
 .icon {
   font-size: 16px;
   margin-right: 14px;
-  font-family: 'Poppins', Arial, sans-serif;
 }
+
+/* Creator Button */
 .creator-btn {
   width: 85%;
   margin: 30px auto 14px auto;
@@ -87,19 +89,15 @@ body {
   color: #5f5ddc;
   font-weight: 600;
   font-size: 14.2px;
-  font-family: 'Poppins', Arial, sans-serif;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   transition: background 0.15s;
-  box-shadow: none;
-  position: relative;
 }
- .creator-btn:hover {
+.creator-btn:hover {
   background: #eaecfc;
-} 
-
+}
 .plus-btn {
   background: #d1dcfb;
   color: #0252be;
@@ -113,36 +111,93 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 1px;
-  font-family: 'Inter', Arial, sans-serif;
 }
 .beta {
   background: #eaf0fb;
   color: #7b839b;
-  border-radius: 2.5px;
-  font-size: 11.5px;
+  border-radius: 3px;
+  font-size: 11px;
   padding: 2px 8px;
   margin-left: 3px;
   font-weight: 600;
-  font-family: 'Inter', Arial, sans-serif;
 }
+
+/* Sidebar Footer */
 .sidebar-footer {
   margin-top: auto;
   margin-bottom: 20px;
   text-align: center;
   font-size: 13px;
   color: #787c93;
-  font-family: 'Inter', Arial, sans-serif;
 }
 .taqtics {
   font-weight: 700;
   color: #444d96;
   margin-left: 2px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 13px;
 }
+
+/* Main Content */
 .main-content {
   margin-left: 242px;
   padding: 32px;
   flex: 1;
+}
+
+/* ---------- MOBILE HEADER ---------- */
+.mobile-header {
+  display: none;
+  background: #fff;
+  padding: 10px 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 3000;
+}
+.mobile-header button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+.mobile-logo {
+  margin-left: 10px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* ---------- OVERLAY ---------- */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1500;
+}
+.overlay.show {
+  display: block;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-header {
+    display: flex;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
 }

@@ -2,12 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Exact Sidebar Example</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Responsive Sidebar Example</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="sidebar">
+  <!-- Mobile Toggle Button -->
+  <div class="mobile-header">
+    <button id="menu-toggle">&#9776;</button>
+    <span class="mobile-logo">Logoipsum</span>
+  </div>
+
+  <div class="sidebar" id="sidebar">
     <div class="logo-section">
       <img src="https://dummyimage.com/36x36/ccc/fff.png&text=L" alt="Logo" class="logo" />
       <span class="logo-text">Logoipsum</span>
@@ -18,14 +25,8 @@
       <li><span class="icon">&#128221;</span> Action Points</li>
       <li><span class="icon">&#9989;</span> Approvals</li>
       <li><span class="icon">&#128172;</span> Tickets</li>
-      <li>
-        <span class="icon">&#128218;</span> Learning
-        <span class="plus">+</span>
-      </li>
-      <li>
-        <span class="icon">&#128736;</span> Projects
-        <span class="plus">+</span>
-      </li>
+      <li><span class="icon">&#128218;</span> Learning <span class="plus">+</span></li>
+      <li><span class="icon">&#128736;</span> Projects <span class="plus">+</span></li>
       <li><span class="icon">&#128202;</span> Reports</li>
       <li><span class="icon">&#128240;</span> News and Events</li>
       <li><span class="icon">&#10067;</span> Help</li>
@@ -41,7 +42,21 @@
       <span class="taqtics">taqtics</span>
     </div>
   </div>
-  <div class="main-content"></div>
+
+  <div class="main-content">
+    <h1>Welcome</h1>
+    <p>This is your main content area.</p>
+  </div>
+
+  <!-- <script>
+    // Sidebar Toggle for Mobile
+    const toggleBtn = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+  </script> -->
   <script src="sidebar.js"></script>
 </body>
 </html>
